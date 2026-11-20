@@ -217,7 +217,7 @@ bool CatalogoIsaac::remove(int index){
     }
 
     anterior->siguiente = p->siguiente;
-    delete p;
+    addHistorial("Eliminado de favoritos" + p->nombre);
 
     return true;
 }
@@ -498,7 +498,11 @@ void CatalogoIsaac::ordenarPorID() {
     estaOrdenado = true;
 }
 
+
 int CatalogoIsaac::buscarPorID(int idBuscado) {
+// O(log n) tiempo y O(1) espacio si el vector ya esta ordenado.
+// O(n log n) tiempo y O(n) espacio si se requiere ordenar primero.
+int buscarPorID(int idBuscado);
     if (!estaOrdenado) {
         ordenarPorID();
     }
