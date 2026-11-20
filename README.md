@@ -121,7 +121,7 @@ utilizando memoria dinámica.
 | Operación | Complejidad |
 |---|---|
 | Insertar al inicio | O(1) |
-| Buscar un elemento | O(n) |
+| Buscar un elemento | O nlog(n) |
 | Modificar un elemento | O(n) |
 | Eliminar un elemento | O(n) |
 | Recorrer la lista | O(n) |
