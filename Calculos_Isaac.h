@@ -17,10 +17,10 @@ public:
                                int activaciones);
 };
 
-// DEFINICIONES FUERA DE LA CLASE
 
 Calculos_Isaac::Calculos_Isaac() {}
 
+// Calcula un DPS aproximado con el dano y las lagrimas.
 double Calculos_Isaac::calcularDPS(float danoBase, float modDano,
                                    float lagrimasBase,
                                    float modLagrimas) {
@@ -39,6 +39,7 @@ double Calculos_Isaac::calcularDPS(float danoBase, float modDano,
     return danoFinal * cadencia;
 }
 
+// Duplica la cantidad hasta terminar las activaciones.
 double Calculos_Isaac::simularCrookedPenny(double cantidadInicial,
     int activaciones) {
     // Caso Base: ya no quedan activaciones pendientes
