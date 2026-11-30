@@ -78,6 +78,7 @@ bool ArbolBST::insertar(int id) {
     return true;
 }
 
+// Recorre izquierda, nodo y derecha para mostrar los IDs ordenados.
 void ArbolBST::inorder(NodoArbol* actual) const {
     if (actual != 0) {
         inorder(actual->izquierda);
@@ -86,12 +87,14 @@ void ArbolBST::inorder(NodoArbol* actual) const {
     }
 }
 
+// Empieza el recorrido desde la raiz.
 void ArbolBST::visit() const {
     std::cout << "\n RECORRIDO INORDER BST \n";
     inorder(raiz);
     std::cout << "\n";
 }
 
+// Calcula la altura revisando los dos lados del arbol.
 int ArbolBST::calcularAltura(NodoArbol* actual) const {
     if (actual == 0) {
         return -1;
@@ -108,10 +111,12 @@ int ArbolBST::calcularAltura(NodoArbol* actual) const {
     
 }
 
+// Devuelve la altura total del BST.
 int ArbolBST::height() const {
     return calcularAltura(raiz);
 }
 
+// Guarda los IDs por los que pasamos antes del que buscamos.
 bool ArbolBST::ancestors(int id) const {
     NodoArbol* actual;
     std::stringstream camino;
@@ -144,6 +149,7 @@ bool ArbolBST::ancestors(int id) const {
     return false;
 }
 
+// Cuenta cuantos niveles bajamos para encontrar un ID.
 int ArbolBST::currentLevel(int id) const {
     NodoArbol* actual;
     int nivel;
@@ -168,6 +174,7 @@ int ArbolBST::currentLevel(int id) const {
     return -1;
 }
 
+// Borra primero los hijos y al final el nodo actual.
 void ArbolBST::liberar(NodoArbol* actual) {
     if (actual != 0) {
         liberar(actual->izquierda);
@@ -177,6 +184,7 @@ void ArbolBST::liberar(NodoArbol* actual) {
     }
 }
 
+// Libera los nodos cuando termina de usarse el arbol.
 ArbolBST::~ArbolBST() {
     liberar(raiz);
     raiz = 0;
