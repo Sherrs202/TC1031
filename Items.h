@@ -57,13 +57,12 @@ public:
     void imprimirFicha() const;
 };
 
-// DEFINICIONES FUERA DE LA CLASE
-
 Items::Items()
     : id(0), nombre(""), tipo(""), pool(""), calidad(0),
       modDano(0.0f), modLagrimas(0.0f), modVelocidad(0.0f),
       modRango(0.0f), desbloqueado(false) {}
 
+// Inicializa los datos de un item.
 Items::Items(int _id, const std::string& _nombre,
              const std::string& _tipo, const std::string& _pool,
              int _calidad, float _dano, float _lagrimas,
@@ -73,6 +72,8 @@ Items::Items(int _id, const std::string& _nombre,
       modVelocidad(_velocidad), modRango(_rango),
       desbloqueado(_desbloqueado) {}
 
+// Devuelve el ID del item.
+// Estas funciones solo devuelven los datos guardados.
 int Items::getId() const {
     return id;
 }
@@ -113,10 +114,12 @@ bool Items::isDesbloqueado() const {
     return desbloqueado;
 }
 
+// Cambia si el item esta desbloqueado.
 void Items::setDesbloqueado(bool estado) {
     desbloqueado = estado;
 }
 
+// Los setters sirven para cambiar los datos de un item.
 void Items::setNombre(const std::string& nuevoNombre) {
     nombre = nuevoNombre;
 }
@@ -141,14 +144,17 @@ void Items::setModRango(float nuevoRango) {
     modRango = nuevoRango;
 }
 
+// Compara los IDs para poder ordenar los items.
 bool Items::operator<(const Items& otro) const {
     return this->id < otro.id;
 }
 
+// Revisa si dos items tienen el mismo ID.
 bool Items::operator==(const Items& otro) const {
     return this->id == otro.id;
 }
 
+// Muestra la informacion principal del item.
 void Items::imprimirFicha() const {
     std::cout << "#" << std::setw(3) << id << " | "
               << std::setw(16) << std::left << nombre << " | "
