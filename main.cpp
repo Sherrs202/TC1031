@@ -1,3 +1,10 @@
+/*
+ * Proyecto integrador
+ *
+ *  Created on: 19/10/2026
+ *      Author: Gerardo Silva Esqueda
+ */
+
 #include <iostream>
 #include <string>
 #include <limits>
@@ -13,6 +20,7 @@ void limpiarBuffer() {
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 }
 
+// Inserta primero el item de en medio y luego revisa las dos mitades.
 void cargarBST(ArbolBST& arbol, const std::vector<Items>& items,
                int inicio, int fin) {
 
@@ -28,25 +36,31 @@ void cargarBST(ArbolBST& arbol, const std::vector<Items>& items,
     cargarBST(arbol, items, medio + 1, fin);
 }
 
+// Aqui se carga el catalogo y se muestra el menu del programa.
 int main() {
     CatalogoIsaac catalogo;
     Calculos_Isaac calculos;
     ArbolBST arbol;
     const std::string rutaArchivo = "items_isaac.csv";
 
-    // 1. Carga iterativa inicial de los datos
+    // Carga iterativa inicial de los datos
     if (!catalogo.cargarDesdeCSV(rutaArchivo)) {
         std::cerr << "Asegurate de que el archivo '" << rutaArchivo
                   << "' se encuentre en la misma carpeta.\n";
         return 1;
     }
 
-    catalogo.ordenarPorID();
+    // Ordenamos una copia para el BST sin cambiar el catalogo original.
+    std::vector<Items> itemsBST = catalogo.getInventario();
+    Ordenamiento ordenador;
+    ordenador.mergeSortPorID(itemsBST);
+
     int totalItems = catalogo.getCantidadItems();
     if (totalItems > 0) {
-        cargarBST(arbol, catalogo.getInventario(), 0, totalItems - 1);
+        cargarBST(arbol, itemsBST, 0, totalItems - 1);
     }
 
+    // Mostramos cuantos items hay y la altura del BST.
     std::cout << "\n--- BST CARGADO CORRECTAMENTE ---\n";
     std::cout << "Items registrados: " << totalItems << "\n";
     std::cout << "Altura del BST: " << arbol.height() << "\n";
@@ -78,11 +92,13 @@ int main() {
         }
 
         switch (opcion) {
+            // Mostrar todos los items.
             case 1: {
                 catalogo.mostrarCatalogo();
                 break;
             }
 
+            // Ordenar y mostrar los items.
             case 2: {
                 catalogo.ordenarPorID();
                 std::cout << "\n[OK] Catalogo ordenado exitosamente por ID "
@@ -91,6 +107,7 @@ int main() {
                 break;
             }
 
+            // Buscar un item por su ID.
             case 3: {
                 int idBuscado;
                 std::cout << "\nIngresa el ID del item a buscar: ";
@@ -100,6 +117,7 @@ int main() {
                     break;
                 }
 
+                // Se busca en el vector y despues se consulta el BST.
                 int indice = catalogo.buscarPorID(idBuscado);
                 if (indice != -1) {
                     std::cout << "\n--- ITEM ENCONTRADO (Posicion: "
@@ -116,6 +134,7 @@ int main() {
                 break;
             }
 
+            // Filtrar por la sala del item.
             case 4: {
                 std::string pool;
                 std::cout << "\nIngresa sala (Treasure, Devil, Angel, "
@@ -125,6 +144,7 @@ int main() {
                 break;
             }
 
+            // Cambiar el estado de desbloqueo.
             case 5: {
                 int idModificar;
                 int nuevoEstado;
@@ -146,7 +166,7 @@ int main() {
                 if (catalogo.modificarEstadoDesbloqueo(idModificar,
                                                        nuevoEstado == 1)) {
                     std::cout << "\n[OK] Registro modificado en memoria.\n";
-                    std::cout << "Usa la opcion 8 para guardar en disco.\n";
+                    std::cout << "Usa la opcion 11 para guardar en disco.\n";
                 } else {
                     std::cout << "\n[!] No se encontro el item con ID #"
                               << idModificar << ".\n";
@@ -154,6 +174,7 @@ int main() {
                 break;
             }
 
+            // Calcular el DPS estimado.
             case 6: {
                 float danoBase, modDano, lagrimasBase, modLagrimas;
                 std::cout << "\n--- CALCULADORA DE DPS (Tiempo O(1)) ---\n";
@@ -174,6 +195,7 @@ int main() {
                 break;
             }
 
+            // Probar la funcion recursiva.
             case 7: {
                 double cantidadInicial;
                 int activaciones;
@@ -195,7 +217,9 @@ int main() {
                 break;
             }
 
+            // Opciones para favoritos.
             case 8: {
+                // Este menu sirve para manejar los favoritos.
                 int opcionFav;
 
                 do {
@@ -378,7 +402,9 @@ int main() {
 
                                       std::cout << 
                                       "Ingresar el ID o nombre del nuevo item: ";
-                                        std::stringstream ss(entrada);
+                                      // Leemos el nombre o ID que escribe el usuario.
+                                      std::getline(std::cin >> std::ws, entrada);
+                                      std::stringstream ss(entrada);
                                         int id;
 
                                       if ((ss >> id) && (ss >> std::ws).eof()) {
@@ -457,7 +483,9 @@ int main() {
                 break;
             }
 
+            // Opciones del historial.
             case 9: {
+                // Aqui se pueden consultar los cambios guardados.
                 int opcionHistorial;
 
                 do {
@@ -564,7 +592,9 @@ int main() {
                 break;
             }
 
+            // Opciones para modificar un item.
             case 10: {
+                // Permite cambiar los datos de un item.
                 int opcionEditar;
 
                 do {
@@ -692,6 +722,7 @@ int main() {
     break;
 }
 
+            // Guardar los cambios y salir.
             case 11: {
                 std::cout << "\nGuardando cambios en '" << rutaArchivo
                           << "'...\n";
