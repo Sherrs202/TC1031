@@ -22,6 +22,7 @@ class Nodo {
 };
 
 //Constructor del nodo
+// Crea un nodo para guardar un favorito.
 Nodo::Nodo(const std::string& nom)
     : nombre(nom), siguiente(0){}
 
@@ -38,6 +39,7 @@ class NodoDoble {
 };
 
 // Constructor del nodo doble
+// Crea un nodo con enlace al anterior y al siguiente.
 NodoDoble::NodoDoble(const std::string& nom)
     : nombre(nom), siguiente(0), anterior(0){}
 
@@ -91,11 +93,12 @@ public:
     bool guardarEnCSV(const std::string& rutaArchivo) const;
     // Ordenamiento por ID: O(n log n) tiempo | O(n) espacio
     void ordenarPorID();
-    // Busqueda binaria por ID: O(log n) tiempo | O(1) espacio
+    // Busca por ID: O(log n) si el vector ya esta ordenado.
+    // Si debe ordenar antes, tarda O(n log n) y usa O(n) espacio.
     int buscarPorID(int idBuscado);
     // Busqueda secuencial por sala: O(n) tiempo | O(1) espacio
     int filtrarPorPool(const std::string& poolBuscada) const;
-    // Alterna desbloqueo de un item: O(log n) tiempo | O(1) espacio
+    // Cambia si un item esta desbloqueado y registra el cambio.
     bool modificarEstadoDesbloqueo(int id, bool nuevoEstado);
     // Despliegue en consola: O(n) tiempo | O(1) espacio
     void mostrarCatalogo() const;
@@ -104,18 +107,18 @@ public:
     int getCantidadItems() const;
 };
 
-// ============================================================================
-// DEFINICIONES FUERA DE LA CLASE
-// ============================================================================
-
+// Deja el catalogo sin ordenar y las listas vacias.
 CatalogoIsaac::CatalogoIsaac() 
     : estaOrdenado(false), head(0),
       headHistorial(0), tailHistorial(0) {}
 
+// Al terminar se limpian favoritos e historial.
 CatalogoIsaac::~CatalogoIsaac() {
     clear();
+    clearHistorial();
 }
 
+// Agrega un favorito al inicio de la lista.
 void CatalogoIsaac::addFirst(const std::string& nombre){
     Nodo* nuevo = new Nodo(nombre);
 
@@ -123,6 +126,7 @@ void CatalogoIsaac::addFirst(const std::string& nombre){
     head = nuevo;
 }
 
+// Recorre la lista y agrega un favorito al final.
 void CatalogoIsaac::add(const std::string& nombre){
     Nodo* nodo;
     Nodo* p;
@@ -142,6 +146,7 @@ void CatalogoIsaac::add(const std::string& nombre){
     p->siguiente = nodo;
 }
 
+// Busca un favorito por su nombre.
 bool CatalogoIsaac::contains(const std::string& nombre) const {
     Nodo* p;
 
@@ -157,6 +162,7 @@ bool CatalogoIsaac::contains(const std::string& nombre) const {
     return false;
 }
 
+// Cambia el favorito que esta en la posicion indicada.
 bool CatalogoIsaac::set(int index, const std::string& nombre){
     Nodo* p;
     int pos;
@@ -185,6 +191,7 @@ bool CatalogoIsaac::set(int index, const std::string& nombre){
     return true;
 }
 
+// Quita un favorito buscando su posicion.
 bool CatalogoIsaac::remove(int index){
     Nodo* p;
     Nodo* anterior;
@@ -217,11 +224,13 @@ bool CatalogoIsaac::remove(int index){
     }
 
     anterior->siguiente = p->siguiente;
-    addHistorial("Eliminado de favoritos" + p->nombre);
+    addHistorial("Eliminado de favoritos: " + p->nombre);
+    delete p;
 
     return true;
 }
 
+// Borra todos los nodos de favoritos.
 void CatalogoIsaac::clear(){
     Nodo* p;
     Nodo* q;
@@ -237,6 +246,7 @@ void CatalogoIsaac::clear(){
     head = 0;
 }
 
+// Junta los nombres de los favoritos para mostrarlos.
 std::string CatalogoIsaac::toStringFavoritos() const{
     std::stringstream aux;
     Nodo* p;
@@ -259,6 +269,7 @@ std::string CatalogoIsaac::toStringFavoritos() const{
     return aux.str();
 }
 
+// Guarda un cambio al final del historial.
 void CatalogoIsaac::addHistorial(const std::string& nombre) {
     NodoDoble* nodo;
 
@@ -274,6 +285,7 @@ void CatalogoIsaac::addHistorial(const std::string& nombre) {
     }
 }
 
+// Busca si ya existe un registro en el historial.
 bool CatalogoIsaac::containsHistorial(const std::string& nombre) const {
     NodoDoble* p;
 
@@ -290,6 +302,7 @@ bool CatalogoIsaac::containsHistorial(const std::string& nombre) const {
     return false;
 }
 
+// Cambia el texto de un registro del historial.
 bool CatalogoIsaac::setHistorial(int index, const std::string& nombre) {
     NodoDoble* p;
     int pos;
@@ -315,6 +328,7 @@ bool CatalogoIsaac::setHistorial(int index, const std::string& nombre) {
     return true;
 }
 
+// Quita el registro y une los nodos que quedan.
 bool CatalogoIsaac::removeHistorial(int index) {
     NodoDoble* p;
     int pos;
@@ -352,6 +366,7 @@ bool CatalogoIsaac::removeHistorial(int index) {
     return true;
 }
 
+// Libera todos los nodos del historial.
 void CatalogoIsaac::clearHistorial(){
     NodoDoble* p;
     NodoDoble* q;
@@ -368,6 +383,7 @@ void CatalogoIsaac::clearHistorial(){
     tailHistorial = 0;
 }
 
+// Muestra los cambios desde el primero.
 std::string CatalogoIsaac::toStringHistorial() const {
     std::stringstream aux;
     NodoDoble* p;
@@ -390,6 +406,7 @@ std::string CatalogoIsaac::toStringHistorial() const {
     return aux.str();
 }
 
+// Muestra los cambios empezando por el ultimo.
 std::string CatalogoIsaac::toStringHistorialReversa() const {
     std::stringstream aux;
     NodoDoble* p;
@@ -412,6 +429,7 @@ std::string CatalogoIsaac::toStringHistorialReversa() const {
     return aux.str();
 }
 
+// Lee el CSV y guarda cada fila como un item.
 bool CatalogoIsaac::cargarDesdeCSV(const std::string& rutaArchivo) {
     inventario.clear();
     std::ifstream archivo(rutaArchivo);
@@ -463,6 +481,7 @@ bool CatalogoIsaac::cargarDesdeCSV(const std::string& rutaArchivo) {
     return true;
 }
 
+// Escribe los items actuales en el archivo CSV.
 bool CatalogoIsaac::guardarEnCSV(const std::string& rutaArchivo) const {
     std::ofstream archivo(rutaArchivo);
 
@@ -492,6 +511,7 @@ bool CatalogoIsaac::guardarEnCSV(const std::string& rutaArchivo) const {
     return true;
 }
 
+// Usa Merge Sort para ordenar el catalogo por ID.
 void CatalogoIsaac::ordenarPorID() {
     Ordenamiento ordenador;
     ordenador.mergeSortPorID(inventario);
@@ -499,10 +519,9 @@ void CatalogoIsaac::ordenarPorID() {
 }
 
 
+// Busca por ID; primero ordena si hace falta.
+// O(log n) si ya esta ordenado, O(n log n) si debe ordenar antes.
 int CatalogoIsaac::buscarPorID(int idBuscado) {
-// O(log n) tiempo y O(1) espacio si el vector ya esta ordenado.
-// O(n log n) tiempo y O(n) espacio si se requiere ordenar primero.
-int buscarPorID(int idBuscado);
     if (!estaOrdenado) {
         ordenarPorID();
     }
@@ -526,6 +545,7 @@ int buscarPorID(int idBuscado);
     return -1;
 }
 
+// Revisa los items y muestra los de la pool pedida.
 int CatalogoIsaac::filtrarPorPool(const std::string& poolBuscada) const {
     int coincidencias = 0;
     std::cout << "\n--- Items encontrados en la sala ["
@@ -545,6 +565,7 @@ int CatalogoIsaac::filtrarPorPool(const std::string& poolBuscada) const {
     return coincidencias;
 }
 
+// Bloquea o desbloquea el item y registra el cambio.
 bool CatalogoIsaac::modificarEstadoDesbloqueo(int id, bool nuevoEstado) {
     int idx = buscarPorID(id);
 
@@ -571,6 +592,7 @@ bool CatalogoIsaac::modificarEstadoDesbloqueo(int id, bool nuevoEstado) {
     return false;
 }
 
+// Cambia el nombre de un item y lo anota en el historial.
 bool CatalogoIsaac::modificarNombreItem(int id, const std::string& nuevoNombre) {
     int idx = buscarPorID(id);
 
@@ -586,6 +608,15 @@ bool CatalogoIsaac::modificarNombreItem(int id, const std::string& nuevoNombre) 
 
     inventario[idx].setNombre(nuevoNombre);
 
+    // Si estaba en favoritos, tambien cambiamos su nombre en la lista.
+    Nodo* p = head;
+    while (p != 0) {
+        if (p->nombre == nombreAnterior) {
+            p->nombre = nuevoNombre;
+        }
+        p = p->siguiente;
+    }
+
     addHistorial("Catalogo - Nombre modificado: " +
                  nombreAnterior + " -> " + nuevoNombre +
                  " (ID: " + std::to_string(id) + ")");
@@ -593,6 +624,7 @@ bool CatalogoIsaac::modificarNombreItem(int id, const std::string& nuevoNombre) 
     return true;
 }
 
+// Actualiza la calidad si el valor es valido.
 bool CatalogoIsaac::modificarCalidadItem(int id, int nuevaCalidad) {
     int idx = buscarPorID(id);
 
@@ -617,6 +649,7 @@ bool CatalogoIsaac::modificarCalidadItem(int id, int nuevaCalidad) {
     return true;
 }
 
+// Actualiza el modificador de daño del item.
 bool CatalogoIsaac::modificarDanoItem(int id, float nuevoDano) {
     int idx = buscarPorID(id);
 
@@ -642,6 +675,7 @@ bool CatalogoIsaac::modificarDanoItem(int id, float nuevoDano) {
     return true;
 }
 
+// Actualiza el modificador de lagrimas.
 bool CatalogoIsaac::modificarLagrimasItem(int id, float nuevasLagrimas) {
     int idx = buscarPorID(id);
 
@@ -667,6 +701,7 @@ bool CatalogoIsaac::modificarLagrimasItem(int id, float nuevasLagrimas) {
     return true;
 }
 
+// Actualiza el modificador de velocidad.
 bool CatalogoIsaac::modificarVelocidadItem(int id, float nuevaVelocidad) {
     int idx = buscarPorID(id);
 
@@ -692,6 +727,7 @@ bool CatalogoIsaac::modificarVelocidadItem(int id, float nuevaVelocidad) {
     return true;
 }
 
+// Actualiza el modificador de rango.
 bool CatalogoIsaac::modificarRangoItem(int id, float nuevoRango) {
     int idx = buscarPorID(id);
 
@@ -717,6 +753,7 @@ bool CatalogoIsaac::modificarRangoItem(int id, float nuevoRango) {
     return true;
 }
 
+// Muestra todos los items del vector.
 void CatalogoIsaac::mostrarCatalogo() const {
     std::cout << "\n============================== "
               << "CATALOGO PLATINUM GOD "
@@ -728,10 +765,12 @@ void CatalogoIsaac::mostrarCatalogo() const {
               << "=====================================================\n";
 }
 
+// Permite acceder a los items del catalogo.
 std::vector<Items>& CatalogoIsaac::getInventario() {
     return inventario;
 }
 
+// Devuelve cuantos items hay cargados.
 int CatalogoIsaac::getCantidadItems() const {
     return inventario.size();
 }
