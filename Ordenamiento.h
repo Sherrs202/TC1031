@@ -14,7 +14,7 @@ private:
 
     // Metodo recursivo divide y venceras
     // Complejidad temporal: O(n log n)
-    // Complejidad espacial: O(log n) por la memoria en la pila de ejecucion
+    // Espacio: O(n) por las mezclas y O(log n) en llamadas recursivas
     void mergeSortHelper(std::vector<Items>& arr,
                          int inicio, int fin);
 
@@ -28,12 +28,10 @@ public:
     void mergeSortPorID(std::vector<Items>& arr);
 };
 
-// ============================================================================
-// DEFINICIONES FUERA DE LA CLASE
-// ============================================================================
-
+// Constructor de la clase de ordenamiento.
 Ordenamiento::Ordenamiento() {}
 
+// Une las dos partes del vector en orden.
 void Ordenamiento::merge(std::vector<Items>& arr, int inicio,
                          int medio, int fin) {
     int n1 = medio - inicio + 1;
@@ -77,6 +75,7 @@ void Ordenamiento::merge(std::vector<Items>& arr, int inicio,
     }
 }
 
+// Divide el vector en mitades hasta poder mezclarlas.
 void Ordenamiento::mergeSortHelper(std::vector<Items>& arr,
                                    int inicio, int fin) {
     if (inicio < fin) {
@@ -89,6 +88,7 @@ void Ordenamiento::mergeSortHelper(std::vector<Items>& arr,
     }
 }
 
+// Inicia Merge Sort con todo el vector de items.
 void Ordenamiento::mergeSortPorID(std::vector<Items>& arr) {
     if (arr.size() > 1) {
         int ultimoIndice = arr.size() - 1;
