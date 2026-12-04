@@ -4,6 +4,7 @@
 
 **Lenguaje:** C++  
 **Autor:** Gerardo Silva
+
 **Complejidad toal:** O(nlog n) Por el ordenamiento Merge Sort y la construcción del BST
 
 ---
