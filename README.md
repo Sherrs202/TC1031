@@ -3,7 +3,8 @@
 **Proyecto Integrador TC1031 - Programación de Estructuras de Datos y Algoritmos**
 
 **Lenguaje:** C++  
-**Autor:** Gerardo Silva 
+**Autor:** Gerardo Silva
+
 **Complejidad toal:** O(nlog n) Por el ordenamiento Merge Sort y la construcción del BST
 
 ---
